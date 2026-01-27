@@ -1,4 +1,4 @@
-CC = gcc
+CC = cc
 CFLAGS = -Wall -Wextra -pedantic -O3 -march=native
 SRC = main.c
 OBJ = $(SRC:.c=.o)

@@ -6,7 +6,7 @@
 #define FLAG_IMPLEMENTATION
 #include "./flag.h"
 
-#define VERSION "v0.1.1"
+#define VERSION "v0.1.2"
 
 static const char *program_name = "";
 
@@ -26,7 +26,7 @@ static void run_command_and_wait(const char *cmd) {
     }
 }
 
-static const char *configure_project(char *type) {
+static const char *configure_project(const char *type, const char *bindings_path) {
     const char *toolchain_file = "/home/$USER/.local/share/Geode/cross-tools/clang-msvc-sdk/clang-msvc.cmake";
     const char *host_arch = "x86_64";
     const char *splat_dir = "/home/$USER/.local/share/Geode/cross-tools/splat";
@@ -40,14 +40,15 @@ static const char *configure_project(char *type) {
         "-GNinja "
         "-DCMAKE_EXPORT_COMPILE_COMMANDS=1 "
         "-DCMAKE_TOOLCHAIN_FILE=%s "
-        "-DCMAKE_BUILD_TYPE=%s ",
-        splat_dir, host_arch, toolchain_file, type
+        "-DCMAKE_BUILD_TYPE=%s "
+        "-DGEODE_BINDINGS_REPO_PATH=%s ",
+        splat_dir, host_arch, toolchain_file, type, bindings_path
     );
 
     return cmd;
 }
 
-static const char *build_project(char *type) {
+static const char *build_project(const char *type) {
     char *cmd = "";
     asprintf(&cmd, "cmake --build build --config %s", type);
 
@@ -64,12 +65,14 @@ int main(int argc, char **argv) {
     bool configure = false;
 
     char *build_type = NULL;
+    char *bindings_path = NULL;
 
     flag_bool_var(&help, "help", false, "Print this help message");
     flag_bool_var(&ver, "version", false, "Print the version");
     flag_bool_var(&build, "build", false, "Builds the project");
     flag_bool_var(&configure, "configure", false, "Configures the project");
     flag_str_var(&build_type, "type", "RelWithDebInfo", "Build type");
+    flag_str_var(&bindings_path, "bpath", "", "Bindings path");
 
     if (!flag_parse(argc, argv)) {
         usage(stderr);
@@ -89,7 +92,7 @@ int main(int argc, char **argv) {
     }
 
     if (configure)
-        run_command_and_wait(configure_project(build_type));
+        run_command_and_wait(configure_project(build_type, bindings_path));
 
     if (build)
         run_command_and_wait(build_project(build_type));
