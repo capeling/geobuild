@@ -15,5 +15,5 @@ $(EXE): $(OBJ)
 clean:
 	rm -f $(OBJ) $(EXE)
 
-run: $(EXE)
-	./$(EXE)
+install: $(EXE)
+	cp ./$(EXE) /usr/local/bin/$(EXE)

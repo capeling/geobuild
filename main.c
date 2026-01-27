@@ -6,6 +6,8 @@
 #define FLAG_IMPLEMENTATION
 #include "./flag.h"
 
+#define VERSION "v0.1.1"
+
 static const char *program_name = "";
 
 static void usage(FILE *stream) {
@@ -37,8 +39,9 @@ static const char *configure_project(char *type) {
         "-Bbuild "
         "-GNinja "
         "-DCMAKE_EXPORT_COMPILE_COMMANDS=1 "
-        "-DCMAKE_TOOLCHAIN_FILE=%s",
-        splat_dir, host_arch, toolchain_file
+        "-DCMAKE_TOOLCHAIN_FILE=%s "
+        "-DCMAKE_BUILD_TYPE=%s ",
+        splat_dir, host_arch, toolchain_file, type
     );
 
     return cmd;
@@ -55,6 +58,7 @@ int main(int argc, char **argv) {
 
     program_name = argv[0];
 
+    bool ver = false;
     bool help = false;
     bool build = false;
     bool configure = false;
@@ -62,6 +66,7 @@ int main(int argc, char **argv) {
     char *build_type = NULL;
 
     flag_bool_var(&help, "help", false, "Print this help message");
+    flag_bool_var(&ver, "version", false, "Print the version");
     flag_bool_var(&build, "build", false, "Builds the project");
     flag_bool_var(&configure, "configure", false, "Configures the project");
     flag_str_var(&build_type, "type", "RelWithDebInfo", "Build type");
@@ -77,6 +82,9 @@ int main(int argc, char **argv) {
 
     if (help) {
         usage(stdout);
+        exit(0);
+    } else if (ver) {
+        fprintf(stdout, "geobuild version %s\n", VERSION);
         exit(0);
     }
 
