@@ -1,6 +1,6 @@
 CC = cc
 CFLAGS = -Wall -Wextra -pedantic -O3 -march=native
-SRC = main.c
+SRC = main.c config.c
 OBJ = $(SRC:.c=.o)
 EXE = geobuild
 
