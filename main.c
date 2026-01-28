@@ -7,7 +7,7 @@
 #include "./flag.h"
 #include "./config.h"
 
-#define VERSION "v0.1.2"
+#define VERSION "v0.2.0"
 
 static const char *program_name = "";
 static config_t config;
