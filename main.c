@@ -74,6 +74,11 @@ int main(int argc, char **argv) {
     flag_str_var(&build_type, "type", "RelWithDebInfo", "Build type");
     flag_str_var(&bindings_path, "bpath", "", "Bindings path");
 
+    if (argc == 1) {
+        usage(stderr);
+        exit(1);
+    }
+
     if (!flag_parse(argc, argv)) {
         usage(stderr);
         flag_print_error(stderr);
